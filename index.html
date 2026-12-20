@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Board Students AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f0f4f8; color: #1e293b; }
+        .header { background: #1d4ed8; color: white; padding: 18px; text-align: center; }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 5px 0 0; font-size: 13px; opacity: 0.9; }
+        .container { padding: 15px; max-width: 500px; margin: auto; }
+        .card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        label { font-weight: bold; display: block; margin-bottom: 6px; }
+        select, input, button { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; margin-bottom: 10px; box-sizing: border-box; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .feature-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: bold; cursor: pointer; text-align: center; padding: 15px 10px; border-radius: 10px; }
+        .ai-btn { background: #16a34a; color: white; border: none; font-weight: bold; cursor: pointer; }
+        .footer { text-align: center; font-size: 12px; color: #64748b; padding: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>All Board Students AI</h1>
+    <p>UP Board • CBSE • RBSE • All State Boards</p>
+</div>
+
+<div class="container">
+    <div class="card">
+        <label>1. अपना बोर्ड चुनें (Select Board):</label>
+        <select id="board">
+            <option value="up">UP Board (हिंदी माध्यम)</option>
+            <option value="cbse">CBSE Board (English Medium)</option>
+            <option value="other">RBSE / Bihar / Other Board</option>
+        </select>
+
+        <label>2. अपनी कक्षा चुनें (Select Class):</label>
+        <select id="studentClass">
+            <option value="9">कक्षा 9 (Class 9) - Active</option>
+            <option value="10">कक्षा 10 (Class 10) - Coming Soon</option>
+            <option value="11">कक्षा 11 (Class 11) - Coming Soon</option>
+            <option value="12">कक्षा 12 (Class 12) - Coming Soon</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <label>3. पढ़ाई के विकल्प (Study Tools):</label>
+        <div class="btn-grid">
+            <div class="feature-btn" onclick="openTool('E-Book PDF')">📚 ई-बुक (PDF)</div>
+            <div class="feature-btn" onclick="openTool('Video Lectures')">📺 वीडियो लेक्चर</div>
+            <div class="feature-btn" onclick="openTool('Model Paper')">📝 मॉडल पेपर</div>
+            <div class="feature-btn" onclick="openTool('20 MCQ Test')">✅ 20 MCQ टेस्ट</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <label>🤖 AI Doubt Solver (मुफ़्त सवाल पूछें):</label>
+        <input type="text" id="doubtInput" placeholder="यहाँ अपना कोई भी सवाल लिखें...">
+        <button class="ai-btn" onclick="askAI()">उत्तर देखें (Ask AI)</button>
+    </div>
+</div>
+
+<div class="footer">All Board Students AI • Developed by S</div>
+
+<script>
+    function openTool(toolName) {
+        let cls = document.getElementById("studentClass").value;
+        if(cls !== "9") {
+            alert("कक्षा " + cls + " का डेटा जल्द आ रहा है (Coming Soon)! अभी कक्षा 9 चुनें।");
+        } else {
+            alert("कक्षा 9 का " + toolName + " खुल रहा है!");
+        }
+    }
+    function askAI() {
+        let q = document.getElementById("doubtInput").value;
+        if(!q) { alert("कृपया पहले अपना सवाल लिखें!"); return; }
+        window.open("https://google.com" + encodeURIComponent(q + " answer in simple words"), "_blank");
+    }
+</script>
+
+</body>
+</html>
