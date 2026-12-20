@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -5,17 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Board Students AI</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f0f4f8; color: #1e293b; }
-        .header { background: #1d4ed8; color: white; padding: 18px; text-align: center; }
-        .header h1 { margin: 0; font-size: 22px; }
-        .header p { margin: 5px 0 0; font-size: 13px; opacity: 0.9; }
+        body { font-family: Arial, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+        .header { background: linear-gradient(135deg, #1d4ed8, #1e40af); color: white; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .header h1 { margin: 0; font-size: 21px; }
+        .header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
         .container { padding: 15px; max-width: 500px; margin: auto; }
-        .card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-        label { font-weight: bold; display: block; margin-bottom: 6px; }
-        select, input, button { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; margin-bottom: 10px; box-sizing: border-box; }
+        .card { background: white; padding: 16px; border-radius: 14px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+        .step-title { font-size: 16px; font-weight: bold; margin-bottom: 12px; color: #1e293b; border-left: 4px solid #1d4ed8; padding-left: 8px; }
+        .big-btn { display: block; width: 100%; padding: 15px; margin-bottom: 10px; background: #eff6ff; color: #1d4ed8; border: 2px solid #bfdbfe; border-radius: 12px; font-size: 16px; font-weight: bold; text-align: left; cursor: pointer; box-sizing: border-box; }
+        .big-btn:active { background: #dbeafe; }
+        .big-btn span { float: right; font-size: 18px; }
+        .back-btn { background: #e2e8f0; color: #334155; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; margin-bottom: 12px; cursor: pointer; }
+        .breadcrumb { font-size: 12px; color: #2563eb; font-weight: bold; margin-bottom: 10px; background: #eff6ff; padding: 6px 10px; border-radius: 6px; }
         .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .feature-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: bold; cursor: pointer; text-align: center; padding: 15px 10px; border-radius: 10px; }
-        .ai-btn { background: #16a34a; color: white; border: none; font-weight: bold; cursor: pointer; }
+        .tool-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px 10px; text-align: center; font-weight: bold; font-size: 15px; color: #0f172a; cursor: pointer; }
+        .tool-btn:active { background: #e0f2fe; border-color: #0284c7; }
+        .hidden { display: none; }
+        input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; margin-bottom: 10px; box-sizing: border-box; }
+        .ai-btn { width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .ai-reply { margin-top: 10px; padding: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 14px; line-height: 1.5; }
         .footer { text-align: center; font-size: 12px; color: #64748b; padding: 15px; }
     </style>
 </head>
@@ -27,55 +36,105 @@
 </div>
 
 <div class="container">
-    <div class="card">
-        <label>1. अपना बोर्ड चुनें (Select Board):</label>
-        <select id="board">
-            <option value="up">UP Board (हिंदी माध्यम)</option>
-            <option value="cbse">CBSE Board (English Medium)</option>
-            <option value="other">RBSE / Bihar / Other Board</option>
-        </select>
-
-        <label>2. अपनी कक्षा चुनें (Select Class):</label>
-        <select id="studentClass">
-            <option value="9">कक्षा 9 (Class 9) - Active</option>
-            <option value="10">कक्षा 10 (Class 10) - Coming Soon</option>
-            <option value="11">कक्षा 11 (Class 11) - Coming Soon</option>
-            <option value="12">कक्षा 12 (Class 12) - Coming Soon</option>
-        </select>
+    <!-- स्टेप 1: बोर्ड चुनें -->
+    <div id="step1" class="card">
+        <div class="step-title">1. अपना बोर्ड चुनें (Select Board)</div>
+        <button class="big-btn" onclick="selectBoard('UP Board')">🏛️ UP Board (उत्तर प्रदेश बोर्ड) <span>➔</span></button>
+        <button class="big-btn" onclick="selectBoard('CBSE Board')">🎓 CBSE Board (केंद्रीय बोर्ड) <span>➔</span></button>
+        <button class="big-btn" onclick="selectBoard('Other State Board')">📚 RBSE / Bihar / Other Board <span>➔</span></button>
     </div>
 
-    <div class="card">
-        <label>3. पढ़ाई के विकल्प (Study Tools):</label>
+    <!-- स्टेप 2: माध्यम चुनें -->
+    <div id="step2" class="card hidden">
+        <button class="back-btn" onclick="goStep(1)">⬅ पीछे जाएं</button>
+        <div id="crumb2" class="breadcrumb"></div>
+        <div class="step-title">2. अपना माध्यम चुनें (Select Medium)</div>
+        <button class="big-btn" onclick="selectMedium('हिंदी माध्यम (Hindi)')">🇮🇳 हिंदी माध्यम (Hindi Medium) <span>➔</span></button>
+        <button class="big-btn" onclick="selectMedium('English Medium')">🔤 English Medium (अंग्रेज़ी माध्यम) <span>➔</span></button>
+    </div>
+
+    <!-- स्टेप 3: कक्षा चुनें -->
+    <div id="step3" class="card hidden">
+        <button class="back-btn" onclick="goStep(2)">⬅ पीछे जाएं</button>
+        <div id="crumb3" class="breadcrumb"></div>
+        <div class="step-title">3. अपनी कक्षा चुनें (Select Class)</div>
+        <button class="big-btn" onclick="selectClass('कक्षा 9 (Class 9)')">📘 कक्षा 9 (Class 9) - चालू है <span>➔</span></button>
+        <button class="big-btn" onclick="selectClass('कक्षा 10 (Class 10)')">📙 कक्षा 10 (Class 10) - जल्द आ रहा है <span>➔</span></button>
+        <button class="big-btn" onclick="selectClass('कक्षा 11 (Class 11)')">📗 कक्षा 11 (Class 11) - जल्द आ रहा है <span>➔</span></button>
+        <button class="big-btn" onclick="selectClass('कक्षा 12 (Class 12)')">📕 कक्षा 12 (Class 12) - जल्द आ रहा है <span>➔</span></button>
+    </div>
+
+    <!-- स्टेप 4: पढ़ाई के विकल्प -->
+    <div id="step4" class="card hidden">
+        <button class="back-btn" onclick="goStep(3)">⬅ पीछे जाएं</button>
+        <div id="crumb4" class="breadcrumb"></div>
+        <div class="step-title">4. क्या पढ़ना चाहते हैं? चुनें:</div>
         <div class="btn-grid">
-            <div class="feature-btn" onclick="openTool('E-Book PDF')">📚 ई-बुक (PDF)</div>
-            <div class="feature-btn" onclick="openTool('Video Lectures')">📺 वीडियो लेक्चर</div>
-            <div class="feature-btn" onclick="openTool('Model Paper')">📝 मॉडल पेपर</div>
-            <div class="feature-btn" onclick="openTool('20 MCQ Test')">✅ 20 MCQ टेस्ट</div>
+            <div class="tool-btn" onclick="openTool('ई-बुक (PDF)')">📚<br>ई-बुक (PDF)</div>
+            <div class="tool-btn" onclick="openTool('वीडियो लेक्चर')">📺<br>वीडियो लेक्चर</div>
+            <div class="tool-btn" onclick="openTool('मॉडल पेपर')">📝<br>मॉडल पेपर</div>
+            <div class="tool-btn" onclick="openTool('20 MCQ टेस्ट')">✅<br>20 MCQ टेस्ट</div>
         </div>
     </div>
 
+    <!-- AI Doubt Solver -->
     <div class="card">
-        <label>🤖 AI Doubt Solver (मुफ़्त सवाल पूछें):</label>
+        <div class="step-title">🤖 AI Doubt Solver (सवाल पूछें)</div>
         <input type="text" id="doubtInput" placeholder="यहाँ अपना कोई भी सवाल लिखें...">
         <button class="ai-btn" onclick="askAI()">उत्तर देखें (Ask AI)</button>
+        <div id="aiReplyBox" class="ai-reply hidden"></div>
     </div>
 </div>
 
 <div class="footer">All Board Students AI • Developed by S</div>
 
 <script>
-    function openTool(toolName) {
-        let cls = document.getElementById("studentClass").value;
-        if(cls !== "9") {
-            alert("कक्षा " + cls + " का डेटा जल्द आ रहा है (Coming Soon)! अभी कक्षा 9 चुनें।");
-        } else {
-            alert("कक्षा 9 का " + toolName + " खुल रहा है!");
-        }
+    let chosenBoard = "", chosenMedium = "", chosenClass = "";
+
+    function goStep(stepNum) {
+        for(let i=1; i<=4; i++) document.getElementById("step"+i).classList.add("hidden");
+        document.getElementById("step"+stepNum).classList.remove("hidden");
     }
-    function askAI() {
-        let q = document.getElementById("doubtInput").value;
+
+    function selectBoard(board) {
+        chosenBoard = board;
+        document.getElementById("crumb2").innerText = chosenBoard;
+        goStep(2);
+    }
+
+    function selectMedium(medium) {
+        chosenMedium = medium;
+        document.getElementById("crumb3").innerText = chosenBoard + " ➔ " + chosenMedium;
+        goStep(3);
+    }
+
+    function selectClass(cls) {
+        if(!cls.includes("9")) {
+            alert(cls + " का डेटा जल्द आ रहा है (Coming Soon)! अभी कक्षा 9 चुनें।");
+            return;
+        }
+        chosenClass = cls;
+        document.getElementById("crumb4").innerText = chosenBoard + " ➔ " + chosenMedium + " ➔ " + chosenClass;
+        goStep(4);
+    }
+
+    function openTool(tool) {
+        alert(chosenBoard + " (" + chosenMedium + ") - " + chosenClass + " का " + tool + " जल्द यहाँ खुलेगा!");
+    }
+
+    async function askAI() {
+        let q = document.getElementById("doubtInput").value.trim();
+        let box = document.getElementById("aiReplyBox");
         if(!q) { alert("कृपया पहले अपना सवाल लिखें!"); return; }
-        window.open("https://google.com" + encodeURIComponent(q + " answer in simple words"), "_blank");
+        box.classList.remove("hidden");
+        box.innerText = "⏳ AI उत्तर खोज रहा है...";
+        try {
+            let res = await fetch("https://pollinations.ai" + encodeURIComponent(q + " (Answer briefly in simple Hindi/English for a school student)"));
+            let ans = await res.text();
+            box.innerText = ans;
+        } catch(e) {
+            box.innerText = "इंटरनेट की समस्या है, कृपया दोबारा प्रयास करें।";
+        }
     }
 </script>
 
